@@ -8,29 +8,23 @@ const {
   DB_USER,
   DB_PASSWORD,
   DB_SSL,
-  DB_CA_CERT,
+  DB_CA
 } = process.env;
 
 const isLocal = ['localhost', '127.0.0.1', '::1'].includes(DB_HOST);
 
+const caPath = fileURLToPath(
+  new URL('../certificates/tidb-ca.pem', import.meta.url)
+);
+
 let ssl;
 
 if (DB_SSL === 'true') {
-  let ca;
-
-  if (DB_CA_CERT) {
-    ca = DB_CA_CERT.replace(/\\n/g, '\n');
-  } else {
-    const caPath = fileURLToPath(
-      new URL('../certificates/tidb-ca.pem', import.meta.url)
-    );
-
-    ca = fs.readFileSync(caPath, 'utf8');
-  }
+  const ca = DB_CA || fs.readFileSync(caPath, 'utf8');
 
   ssl = {
     ca,
-    rejectUnauthorized: true,
+    rejectUnauthorized: true
   };
 }
 
@@ -40,5 +34,5 @@ export const connectionOptions = {
   user: DB_USER,
   password: DB_PASSWORD,
   ...(ssl && { ssl }),
-  allowPublicKeyRetrieval: isLocal,
+  allowPublicKeyRetrieval: isLocal
 };
