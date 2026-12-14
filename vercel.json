@@ -1,0 +1,9 @@
+
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://employee-management-system-git-main-bala55.vercel.app/api/:path*"
+    }
+  ]
+}
