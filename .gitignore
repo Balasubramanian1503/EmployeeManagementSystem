@@ -1,7 +1,12 @@
+# Dependencies
 node_modules/
+
+# Environment variables
 .env
+
+# Build output
+dist/
 client/dist/
 
-node_modules/
-.env
-dist/
+# TiDB certificates
+certificates/

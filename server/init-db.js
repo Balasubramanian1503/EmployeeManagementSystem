@@ -1,3 +1,4 @@
+
 import { readFile } from 'node:fs/promises';
 import mysql from 'mysql2/promise';
 import { connectionOptions } from './db-config.js';
@@ -16,7 +17,14 @@ const connection = await mysql.createConnection({
 try {
   await connection.query(`CREATE DATABASE IF NOT EXISTS \`${DB_NAME}\``);
   await connection.query(`USE \`${DB_NAME}\``);
-  await connection.query(await readFile(new URL('./schema.sql', import.meta.url), 'utf8'));
+
+  const schema = await readFile(
+    new URL('./schema.sql', import.meta.url),
+    'utf8'
+  );
+
+  await connection.query(schema);
+
   console.log(`Database "${DB_NAME}" is ready.`);
 } finally {
   await connection.end();
